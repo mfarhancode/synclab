@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="80" fill="#0a0e1a"/>
+  <rect width="512" height="512" rx="80" fill="url(#g)" opacity="0.3"/>
+  <defs>
+    <linearGradient id="g" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#00d4ff"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+  </defs>
+  <!-- Flask body -->
+  <path d="M200 120 L200 260 L140 360 Q120 400 160 420 L352 420 Q392 400 372 360 L312 260 L312 120 Z"
+        fill="none" stroke="#00d4ff" stroke-width="22" stroke-linejoin="round" stroke-linecap="round"/>
+  <!-- Flask neck top -->
+  <rect x="190" y="100" width="132" height="28" rx="14" fill="#00d4ff"/>
+  <!-- Liquid -->
+  <path d="M158 360 Q148 385 163 400 L349 400 Q364 385 354 360 L280 260 L280 300 L232 300 L232 260 Z"
+        fill="#00d4ff" opacity="0.25"/>
+  <!-- Bubbles -->
+  <circle cx="230" cy="370" r="14" fill="#00d4ff" opacity="0.5"/>
+  <circle cx="290" cy="385" r="9"  fill="#00d4ff" opacity="0.4"/>
+  <circle cx="260" cy="355" r="7"  fill="#7c3aed" opacity="0.6"/>
+</svg>

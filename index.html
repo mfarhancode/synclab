@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#00d4ff">
+  <meta name="description" content="SyncLab — Offline-first virtual STEM laboratory for schools with limited internet">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SyncLab">
+  <link rel="apple-touch-icon" href="icon.svg">
+  <title>SyncLab — Virtual STEM Lab</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="app">
+
+  <!-- Shown when browser goes offline -->
+  <div id="offline-bar" class="hidden">
+    📶 You are offline — SyncLab still works! Results will sync when you reconnect.
+  </div>
+
+  <!-- ── Header ───────────────────────────────────────────── -->
+  <header id="header">
+    <div class="header-left">
+      <button class="icon-btn" id="sidebar-toggle" aria-label="Toggle menu">☰</button>
+      <div class="logo" onclick="App.navigate('home')">
+        <span class="logo-icon">⚗</span>
+        <span class="logo-text">SyncLab</span>
+      </div>
+    </div>
+    <div class="header-right">
+      <!-- Sync status — click to trigger manual sync -->
+      <div class="sync-pill" onclick="Sync.triggerManual()">
+        <div class="sync-dot" id="sync-dot"></div>
+        <span id="sync-label">Synced</span>
+        <span class="pending-badge hidden" id="pending-count"></span>
+      </div>
+      <!-- Shown by browser when PWA is installable -->
+      <button class="install-btn hidden" id="install-btn" onclick="App.install()">
+        ⬇ Install App
+      </button>
+    </div>
+  </header>
+
+  <!-- ── App layout ───────────────────────────────────────── -->
+  <div id="layout">
+
+    <!-- Sidebar navigation -->
+    <aside id="sidebar">
+      <div class="sidebar-inner">
+        <div style="padding:0 18px 8px;font-size:11px;text-transform:uppercase;
+                    letter-spacing:1.5px;color:var(--muted);font-weight:600">
+          Experiments
+        </div>
+        <!-- Populated by App after experiments.js loads -->
+        <div id="sidebar-nav"></div>
+        <div class="sidebar-footer">
+          <button class="sidebar-link" onclick="App.navigate('history')">📋 Saved Results</button>
+          <button class="sidebar-link" onclick="App.navigate('about')">ℹ About SyncLab</button>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Tap outside sidebar to close on mobile -->
+    <div id="sidebar-overlay" onclick="App.closeSidebar()"></div>
+
+    <!-- Main content area — all pages render here -->
+    <main id="main">
+      <div id="content"></div>
+    </main>
+
+  </div>
+</div>
+
+<!-- Toast notification -->
+<div id="toast"></div>
+
+<!--
+  Script load order is critical:
+    1. app.js   — defines window.DB, window.Sync, window.App, window.Labs = {}
+    2. experiments.js — populates window.Labs with all 10 experiments
+  App.init() uses DOMContentLoaded which fires after both scripts are parsed.
+-->
+<script src="app.js"></script>
+<script src="experiments.js"></script>
+
+</body>
+</html>

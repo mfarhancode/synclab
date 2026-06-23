@@ -1,0 +1,13 @@
+{
+  "name": "SyncLab — Virtual STEM Laboratory",
+  "short_name": "SyncLab",
+  "description": "Offline-first virtual laboratory for STEM education",
+  "start_url": "/synclab/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0a0e1a",
+  "theme_color": "#00d4ff",
+  "icons": [
+    { "src": "icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
